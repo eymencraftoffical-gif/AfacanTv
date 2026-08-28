@@ -1,0 +1,8 @@
+{
+  "name": "AfacanTv Mega Repo",
+  "description": "AfacanTv CloudStream extensions",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/eymencraftoffical-gif/AfacanTv/builds/plugins.json"
+  ]
+}
