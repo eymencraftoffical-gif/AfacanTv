@@ -1,15 +1,46 @@
-plugins {
-    kotlin("jvm") version "1.9.22"
-    id("com.lagradost.cloudstream3.gradle") version "3.0.0"
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+    dependencies {
+        classpath("com.android.tools.build:gradle:8.7.3")
+        classpath("com.github.recloudstream:gradle:-SNAPSHOT")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.0")
+    }
 }
 
-cloudstream {
-    setRepoUrl("https://github.com/eymencraftoffical-gif/AfacanTv")
-    iconUrl = "https://raw.githubusercontent.com/eymencraftoffical-gif/AfacanTv/main/icon.png"
-    authors = listOf("eymencraftoffical-gif")
-    description = "AfacanTv Cloudstream eklenti paketi."
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
 }
 
-dependencies {
-    compileOnly("com.lagradost:cloudstream3:pre-release")
+subprojects {
+    apply(plugin = "com.android.library")
+    apply(plugin = "kotlin-android")
+    apply(plugin = "com.lagradost.cloudstream3.gradle")
+
+    extensions.configure<com.lagradost.cloudstream3.gradle.CloudstreamExtension> {
+        setRepo(System.getenv("GITHUB_REPOSITORY") ?: "eymencraftoffical-gif/AfacanTv")
+        authors = listOf("eymencraftoffical-gif")
+    }
+
+    extensions.configure<com.android.build.gradle.LibraryExtension> {
+        compileSdk = 35
+        defaultConfig { minSdk = 21 }
+        compileOptions {
+            sourceCompatibility = JavaVersion.VERSION_1_8
+            targetCompatibility = JavaVersion.VERSION_1_8
+        }
+    }
+
+    dependencies {
+        implementation("com.github.recloudstream.cloudstream:library:-SNAPSHOT")
+        implementation("com.github.Blatzar:NiceHttp:0.4.11")
+        implementation("org.jsoup:jsoup:1.18.3")
+    }
 }
